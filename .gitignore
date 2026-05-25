@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment secrets
+.env
+.env.local
+
+# Local database
+ruvector.db
+
+# Admin panel lives in its own repo
+admin/
+
+# Claude Code local settings
+.claude/
+
+# Thumbnails/cache
+.thumbnail
+
+# OS files
+.DS_Store
+Thumbs.db

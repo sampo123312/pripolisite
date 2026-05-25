@@ -1,0 +1,247 @@
+/* ──────────────────────────────────────────────────────────────
+   Ravintola Pripoli — design tokens
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+  /* dark / navy blue scheme */
+  --bg:        #08121f;     /* deep navy */
+  --bg-2:      #0d1b2e;     /* one tone up */
+  --bg-3:      #122338;     /* card / hover */
+  --ink:       #e8f2ff;     /* cool off-white */
+  --ink-2:     #a8c4e0;     /* dim text */
+  --ink-3:     #5e85ab;     /* muted */
+  --line:      rgba(232,242,255,0.10);
+  --line-2:    rgba(232,242,255,0.18);
+
+  /* blue accent (default) */
+  --accent:    oklch(0.56 0.19 248);
+  --accent-2:  oklch(0.48 0.18 248);
+  --accent-ink:#ffffff;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.40);
+  --shadow-md: 0 20px 40px -20px rgba(0,0,0,0.60);
+  --shadow-lg: 0 40px 80px -30px rgba(0,0,0,0.80);
+
+  --serif:     "Cormorant Garamond", "Times New Roman", serif;
+  --sans:      "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --mono:      "JetBrains Mono", ui-monospace, monospace;
+
+  --gutter:    clamp(20px, 4vw, 64px);
+  --maxw:      1440px;
+
+  --ease:      cubic-bezier(0.2, 0.6, 0.2, 1);
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-scheme="light"] {
+  --bg:        #ffffff;      /* pure white */
+  --bg-2:      #eef3f9;      /* very light blue-gray */
+  --bg-3:      #dde6f1;      /* hover / third surface */
+  --ink:       #0c1e35;      /* deep navy */
+  --ink-2:     #2a4a6e;      /* medium navy */
+  --ink-3:     #6b8aaa;      /* muted blue-gray */
+  --line:      rgba(12,30,53,0.09);
+  --line-2:    rgba(12,30,53,0.18);
+  --accent-ink:#ffffff;
+  --shadow-sm: 0 1px 3px rgba(12,30,53,0.08);
+  --shadow-md: 0 28px 50px -28px rgba(12,30,53,0.15);
+  --shadow-lg: 0 50px 90px -40px rgba(12,30,53,0.22);
+}
+
+[data-accent="rust"]      { --accent: oklch(0.62 0.13 38);  --accent-2: oklch(0.55 0.14 35);  --accent-ink: #fff; }
+[data-accent="moss"]      { --accent: oklch(0.62 0.07 130); --accent-2: oklch(0.55 0.08 130); --accent-ink: #fff; }
+[data-accent="copper"]    { --accent: oklch(0.66 0.12 50);  --accent-2: oklch(0.58 0.13 48);  --accent-ink: #fff; }
+[data-accent="champagne"] { --accent: oklch(0.80 0.08 78);  --accent-2: oklch(0.72 0.09 70);  --accent-ink: #1a1612; }
+[data-accent="blue"]      { --accent: oklch(0.50 0.18 248); --accent-2: oklch(0.43 0.17 248); --accent-ink: #ffffff; }
+
+[data-serif="marcellus"] { --serif: "Marcellus", "Cormorant Garamond", serif; }
+[data-serif="cormorant"] { --serif: "Cormorant Garamond", serif; }
+[data-serif="eb"]        { --serif: "EB Garamond", "Cormorant Garamond", serif; }
+
+/* ──────── reset ──────── */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+/* film grain overlay */
+body[data-grain="true"]::before {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* ──────── typography ──────── */
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow::before {
+  content: "";
+  width: 24px; height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.serif {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+}
+.italic { font-style: italic; }
+
+/* ──────── layout ──────── */
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+section { position: relative; }
+.section-pad   { padding: clamp(80px, 12vw, 160px) 0; }
+.section-pad-y { padding: clamp(60px, 9vw, 120px) 0; }
+
+/* ──────── buttons ──────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 28px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  transition: all 0.5s var(--ease-out);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn .arrow {
+  display: inline-block;
+  transition: transform 0.5s var(--ease-out);
+}
+.btn:hover .arrow { transform: translateX(4px); }
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+}
+.btn-primary:hover {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px -12px var(--accent);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover {
+  border-color: var(--ink);
+  background: rgba(244,237,227,0.04);
+}
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line-2);
+  transition: border-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
+}
+.btn-link:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ──────── scroll reveals ──────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1.2s var(--ease-out), transform 1.2s var(--ease-out);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+.reveal-up      { transform: translateY(40px); }
+.reveal-mask    {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.4s var(--ease-out);
+}
+.reveal-mask.in { clip-path: inset(0 0 0 0); }
+
+/* ──────── divider ──────── */
+.hairline {
+  width: 100%; height: 1px;
+  background: var(--line);
+}
+
+/* small util classes used a lot */
+.muted { color: var(--ink-3); }
+.dim   { color: var(--ink-2); }
+.center{ text-align: center; }
+
+/* image placeholder shell (used when we want labelled refs) */
+.img-shell {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+.img-shell img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.6s var(--ease-out), filter 0.8s var(--ease-out);
+}
+.img-shell:hover img { transform: scale(1.04); }
+
+/* magazine-style image caption */
+.img-cap {
+  position: absolute;
+  bottom: 14px; left: 16px;
+  z-index: 2;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(244,237,227,0.85);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* focus */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* selection */
+::selection { background: var(--accent); color: var(--accent-ink); }

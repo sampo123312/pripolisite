@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ravintola Pripoli — Porin moderni kohtaamispaikka</title>
+<meta name="description" content="Pripoli — lounaat, yritystapahtumat ja unohtumattomat tilaisuudet Porissa." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+<link rel="stylesheet" href="components.css" />
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+  // Tweakable defaults — persisted via host
+  window.__PRIPOLI_TWEAKS_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accent": "blue",
+    "heroVariant": "still",
+    "serifDisplay": "cormorant",
+    "grain": true,
+    "scheme": "light"
+  }/*EDITMODE-END*/;
+</script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="components/nav.jsx"></script>
+<script type="text/babel" src="components/hero.jsx"></script>
+<script type="text/babel" src="components/intro.jsx"></script>
+<script type="text/babel" src="components/lunch.jsx"></script>
+<script type="text/babel" src="components/spaces.jsx"></script>
+<script type="text/babel" src="components/gallery.jsx"></script>
+<script type="text/babel" src="components/social.jsx"></script>
+<script type="text/babel" src="components/booking.jsx"></script>
+<script type="text/babel" src="components/marquee.jsx"></script>
+<script type="text/babel" src="components/footer.jsx"></script>
+<script type="text/babel" src="components/chatbot.jsx"></script>
+<script type="text/babel" src="components/cookie-banner.jsx"></script>
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
