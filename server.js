@@ -9,6 +9,10 @@ import { dirname } from 'path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
+
+// Required when running behind Vercel's reverse proxy so express-rate-limit
+// can correctly read X-Forwarded-For for IP-based limiting.
+app.set('trust proxy', true);
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
 // Supabase client (service role — server-side only)
@@ -198,6 +202,7 @@ app.post('/api/chat', ipLimiter, async (req, res) => {
 
 /* ── /api/menu/current — public endpoint for the main site ─────────────────── */
 app.get('/api/menu/current', async (req, res) => {
+  try {
   if (!supabase) {
     return res.status(503).json({ error: 'Supabase not configured' });
   }
@@ -266,6 +271,10 @@ app.get('/api/menu/current', async (req, res) => {
   });
 
   res.json({ days, weekStart });
+  } catch (err) {
+    console.error('[menu/current]', err);
+    res.status(500).json({ error: err?.message || 'Internal error' });
+  }
 });
 
 /* ── email transporter ────────────────────────────────────────────────────── */
