@@ -199,27 +199,6 @@ app.post('/api/chat', ipLimiter, async (req, res) => {
   }
 });
 
-/* ── /api/diag — temporary diagnostic, remove after debugging ─────────────── */
-app.get('/api/diag', async (req, res) => {
-  const env = {
-    SUPABASE_URL: process.env.SUPABASE_URL ? process.env.SUPABASE_URL.slice(0, 30) + '…' : null,
-    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY ? `len=${process.env.SUPABASE_SERVICE_ROLE_KEY.length}` : null,
-    GROQ_API_KEY: process.env.GROQ_API_KEY ? `len=${process.env.GROQ_API_KEY.length}` : null,
-    EMAIL_USER: !!process.env.EMAIL_USER,
-    EMAIL_PASS_set: !!process.env.EMAIL_PASS,
-    hasSupabaseClient: !!supabase,
-  };
-  try {
-    if (supabase) {
-      const { data, error } = await supabase.from('weekly_menus').select('id').limit(1);
-      env.supabaseQuery = error ? `err: ${error.message}` : `ok, rows=${data?.length ?? 0}`;
-    }
-  } catch (e) {
-    env.supabaseException = e?.message;
-  }
-  res.json(env);
-});
-
 /* ── /api/menu/current — public endpoint for the main site ─────────────────── */
 app.get('/api/menu/current', async (req, res) => {
   try {
