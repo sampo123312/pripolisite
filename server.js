@@ -4,7 +4,10 @@ import rateLimit from 'express-rate-limit';
 import Groq from 'groq-sdk';
 import { createClient } from '@supabase/supabase-js';
 import nodemailer from 'nodemailer';
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
 
+const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 
@@ -93,12 +96,15 @@ const MAX_TOKENS_PER_TURN = 250;
 const sessionStore = new Map();
 
 // Purge sessions older than 2 hours every hour
-setInterval(() => {
-  const cutoff = Date.now() - 2 * 60 * 60 * 1000;
-  for (const [id, data] of sessionStore) {
-    if (data.lastSeen < cutoff) sessionStore.delete(id);
-  }
-}, 60 * 60 * 1000);
+// Skip on serverless (Vercel) — each invocation is short-lived
+if (!process.env.VERCEL) {
+  setInterval(() => {
+    const cutoff = Date.now() - 2 * 60 * 60 * 1000;
+    for (const [id, data] of sessionStore) {
+      if (data.lastSeen < cutoff) sessionStore.delete(id);
+    }
+  }, 60 * 60 * 1000);
+}
 
 const ipLimiter = rateLimit({
   windowMs: 60_000,
@@ -109,7 +115,7 @@ const ipLimiter = rateLimit({
 });
 
 app.use(express.json({ limit: '16kb' }));
-app.use(express.static('.'));
+app.use(express.static(__dirname));
 
 app.post('/api/chat', ipLimiter, async (req, res) => {
   const { messages, sessionId } = req.body;
@@ -383,13 +389,18 @@ app.post('/api/booking', rfqLimiter, async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Pripoli server → http://localhost:${PORT}`);
-  if (!process.env.GROQ_API_KEY) {
-    console.warn('⚠  GROQ_API_KEY is not set — chat will fail. Add it to .env');
-  }
-  if (!supabase) {
-    console.warn('⚠  SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY not set — menu API disabled');
-  }
-});
+// Only start a long-lived server when running locally (not on Vercel serverless)
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`Pripoli server → http://localhost:${PORT}`);
+    if (!process.env.GROQ_API_KEY) {
+      console.warn('⚠  GROQ_API_KEY is not set — chat will fail. Add it to .env');
+    }
+    if (!supabase) {
+      console.warn('⚠  SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY not set — menu API disabled');
+    }
+  });
+}
+
+export default app;
